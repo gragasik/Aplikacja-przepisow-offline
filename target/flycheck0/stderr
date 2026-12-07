@@ -1,5 +1,5 @@
-   0.059035400s  INFO prepare_target{force=false package_id=projekt v0.1.0 (I:\RUST\projekt) target="projekt"}: cargo::core::compiler::fingerprint: fingerprint error for projekt v0.1.0 (I:\RUST\projekt)/Check { test: false }/TargetInner { name: "projekt", doc: true, ..: with_path("I:\\RUST\\projekt\\src\\main.rs", Edition2024) }
-   0.059126000s  INFO prepare_target{force=false package_id=projekt v0.1.0 (I:\RUST\projekt) target="projekt"}: cargo::core::compiler::fingerprint:     err: failed to read `I:\RUST\projekt\target\debug\.fingerprint\projekt-2836429372f666f1\bin-projekt`
+   0.071156700s  INFO prepare_target{force=false package_id=projekt v0.1.0 (I:\RUST\projekt) target="projekt"}: cargo::core::compiler::fingerprint: fingerprint error for projekt v0.1.0 (I:\RUST\projekt)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("projekt", ["lib"], "I:\\RUST\\projekt\\src\\lib.rs", Edition2024) }
+   0.071308700s  INFO prepare_target{force=false package_id=projekt v0.1.0 (I:\RUST\projekt) target="projekt"}: cargo::core::compiler::fingerprint:     err: failed to read `I:\RUST\projekt\target\debug\.fingerprint\projekt-40701ca6f701b104\lib-projekt`
 
 Caused by:
     Nie można odnaleźć określonego pliku. (os error 2)
@@ -50,8 +50,112 @@ Stack backtrace:
   29: mainCRTStartup
   30: <unknown>
   31: <unknown>
-   0.076501800s  INFO prepare_target{force=false package_id=projekt v0.1.0 (I:\RUST\projekt) target="projekt"}: cargo::core::compiler::fingerprint: fingerprint error for projekt v0.1.0 (I:\RUST\projekt)/Check { test: true }/TargetInner { name: "projekt", doc: true, ..: with_path("I:\\RUST\\projekt\\src\\main.rs", Edition2024) }
-   0.076546900s  INFO prepare_target{force=false package_id=projekt v0.1.0 (I:\RUST\projekt) target="projekt"}: cargo::core::compiler::fingerprint:     err: failed to read `I:\RUST\projekt\target\debug\.fingerprint\projekt-9e519068e0c47341\test-bin-projekt`
+   0.100054400s  INFO prepare_target{force=false package_id=projekt v0.1.0 (I:\RUST\projekt) target="projekt"}: cargo::core::compiler::fingerprint: fingerprint error for projekt v0.1.0 (I:\RUST\projekt)/Check { test: true }/TargetInner { name_inferred: true, ..: lib_target("projekt", ["lib"], "I:\\RUST\\projekt\\src\\lib.rs", Edition2024) }
+   0.100099000s  INFO prepare_target{force=false package_id=projekt v0.1.0 (I:\RUST\projekt) target="projekt"}: cargo::core::compiler::fingerprint:     err: failed to read `I:\RUST\projekt\target\debug\.fingerprint\projekt-aeaed72a23e20c8d\test-lib-projekt`
+
+Caused by:
+    Nie można odnaleźć określonego pliku. (os error 2)
+
+Stack backtrace:
+   0: std::backtrace_rs::backtrace::win64::trace
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src\..\..\backtrace\src\backtrace/win64.rs:85:14
+   1: std::backtrace_rs::backtrace::trace_unsynchronized::<<std::backtrace::Backtrace>::create::{closure#0}>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src\..\..\backtrace\src\backtrace/mod.rs:66:14
+   2: <std::backtrace::Backtrace>::create
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/backtrace.rs:331:13
+   3: <std::backtrace::Backtrace>::capture
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/backtrace.rs:296:9
+   4: <std::io::error::Error as anyhow::context::ext::StdError>::ext_context::<alloc::string::String>
+   5: cargo_util::paths::read
+   6: cargo::core::compiler::fingerprint::prepare_target
+   7: cargo::core::compiler::compile
+   8: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   9: cargo::ops::cargo_compile::compile_ws
+  10: cargo::ops::cargo_compile::compile_with_exec
+  11: cargo::ops::cargo_compile::compile
+  12: cargo::commands::check::exec
+  13: <cargo::cli::Exec>::exec
+  14: cargo::cli::main
+  15: cargo::main
+  16: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  17: std::rt::lang_start::<()>::{closure#0}
+  18: <&dyn core::ops::function::Fn<(), Output = i32> + core::marker::Sync + core::panic::unwind_safe::RefUnwindSafe as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\core\src\ops/function.rs:287:21
+  19: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::marker::Sync + core::panic::unwind_safe::RefUnwindSafe, i32>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/panicking.rs:581:40
+  20: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::marker::Sync + core::panic::unwind_safe::RefUnwindSafe>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/panicking.rs:544:19
+  21: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::marker::Sync + core::panic::unwind_safe::RefUnwindSafe, i32>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/panic.rs:359:14
+  22: std::rt::lang_start_internal::{closure#0}
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/rt.rs:175:24
+  23: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/panicking.rs:581:40
+  24: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/panicking.rs:544:19
+  25: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/panic.rs:359:14
+  26: std::rt::lang_start_internal
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/rt.rs:171:5
+  27: main
+  28: __tmainCRTStartup
+  29: mainCRTStartup
+  30: <unknown>
+  31: <unknown>
+   0.106073900s  INFO prepare_target{force=false package_id=projekt v0.1.0 (I:\RUST\projekt) target="projekt"}: cargo::core::compiler::fingerprint: fingerprint error for projekt v0.1.0 (I:\RUST\projekt)/Check { test: false }/TargetInner { name: "projekt", doc: true, ..: with_path("I:\\RUST\\projekt\\src\\main.rs", Edition2024) }
+   0.106130500s  INFO prepare_target{force=false package_id=projekt v0.1.0 (I:\RUST\projekt) target="projekt"}: cargo::core::compiler::fingerprint:     err: failed to read `I:\RUST\projekt\target\debug\.fingerprint\projekt-33e3197a6a7c4c24\bin-projekt`
+
+Caused by:
+    Nie można odnaleźć określonego pliku. (os error 2)
+
+Stack backtrace:
+   0: std::backtrace_rs::backtrace::win64::trace
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src\..\..\backtrace\src\backtrace/win64.rs:85:14
+   1: std::backtrace_rs::backtrace::trace_unsynchronized::<<std::backtrace::Backtrace>::create::{closure#0}>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src\..\..\backtrace\src\backtrace/mod.rs:66:14
+   2: <std::backtrace::Backtrace>::create
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/backtrace.rs:331:13
+   3: <std::backtrace::Backtrace>::capture
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/backtrace.rs:296:9
+   4: <std::io::error::Error as anyhow::context::ext::StdError>::ext_context::<alloc::string::String>
+   5: cargo_util::paths::read
+   6: cargo::core::compiler::fingerprint::prepare_target
+   7: cargo::core::compiler::compile
+   8: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   9: cargo::ops::cargo_compile::compile_ws
+  10: cargo::ops::cargo_compile::compile_with_exec
+  11: cargo::ops::cargo_compile::compile
+  12: cargo::commands::check::exec
+  13: <cargo::cli::Exec>::exec
+  14: cargo::cli::main
+  15: cargo::main
+  16: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  17: std::rt::lang_start::<()>::{closure#0}
+  18: <&dyn core::ops::function::Fn<(), Output = i32> + core::marker::Sync + core::panic::unwind_safe::RefUnwindSafe as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\core\src\ops/function.rs:287:21
+  19: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::marker::Sync + core::panic::unwind_safe::RefUnwindSafe, i32>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/panicking.rs:581:40
+  20: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::marker::Sync + core::panic::unwind_safe::RefUnwindSafe>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/panicking.rs:544:19
+  21: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::marker::Sync + core::panic::unwind_safe::RefUnwindSafe, i32>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/panic.rs:359:14
+  22: std::rt::lang_start_internal::{closure#0}
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/rt.rs:175:24
+  23: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/panicking.rs:581:40
+  24: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/panicking.rs:544:19
+  25: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/panic.rs:359:14
+  26: std::rt::lang_start_internal
+             at /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\std\src/rt.rs:171:5
+  27: main
+  28: __tmainCRTStartup
+  29: mainCRTStartup
+  30: <unknown>
+  31: <unknown>
+   0.111893800s  INFO prepare_target{force=false package_id=projekt v0.1.0 (I:\RUST\projekt) target="projekt"}: cargo::core::compiler::fingerprint: fingerprint error for projekt v0.1.0 (I:\RUST\projekt)/Check { test: true }/TargetInner { name: "projekt", doc: true, ..: with_path("I:\\RUST\\projekt\\src\\main.rs", Edition2024) }
+   0.112000900s  INFO prepare_target{force=false package_id=projekt v0.1.0 (I:\RUST\projekt) target="projekt"}: cargo::core::compiler::fingerprint:     err: failed to read `I:\RUST\projekt\target\debug\.fingerprint\projekt-1177b491302cc9df\test-bin-projekt`
 
 Caused by:
     Nie można odnaleźć określonego pliku. (os error 2)
@@ -103,4 +207,4 @@ Stack backtrace:
   30: <unknown>
   31: <unknown>
     Checking projekt v0.1.0 (I:\RUST\projekt)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.34s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.77s
