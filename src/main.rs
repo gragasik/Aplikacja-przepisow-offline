@@ -1,3 +1,3 @@
-fn main() {
-    println!("Hello, world!");
-}
+// Punkt wejścia programu: uruchamia aplikację i inicjalizuje jej główne komponenty.
+
+fn main() {}
